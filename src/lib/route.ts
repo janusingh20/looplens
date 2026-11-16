@@ -5,8 +5,12 @@ import { useEffect, useState } from 'react';
 // survives anywhere a bare #name does; the older #/problem/2 form still parses.
 export type Route =
   | { name: 'start' }
+  | { name: 'pretest' }
   | { name: 'orientation' }
   | { name: 'problem'; index: number }
+  | { name: 'checkpoint' }
+  | { name: 'posttest' }
+  | { name: 'rule' }
   | { name: 'done' }
   | { name: 'bank' }
   | { name: 'try'; id: string };
@@ -17,8 +21,16 @@ export function parseRoute(hash: string): Route {
   if (!m) return { name: 'start' };
   const [, a, b] = m;
   switch (a.toLowerCase()) {
+    case 'pretest':
+      return { name: 'pretest' };
     case 'orientation':
       return { name: 'orientation' };
+    case 'checkpoint':
+      return { name: 'checkpoint' };
+    case 'posttest':
+      return { name: 'posttest' };
+    case 'rule':
+      return { name: 'rule' };
     case 'problem':
       return b && /^\d+$/.test(b) ? { name: 'problem', index: Number(b) } : { name: 'start' };
     case 'done':
@@ -36,10 +48,18 @@ export function href(r: Route): string {
   switch (r.name) {
     case 'start':
       return '#start';
+    case 'pretest':
+      return '#pretest';
     case 'orientation':
       return '#orientation';
     case 'problem':
       return `#problem-${r.index}`;
+    case 'checkpoint':
+      return '#checkpoint';
+    case 'posttest':
+      return '#posttest';
+    case 'rule':
+      return '#rule';
     case 'done':
       return '#done';
     case 'bank':

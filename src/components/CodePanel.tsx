@@ -1,6 +1,6 @@
 import Prism from 'prismjs';
 import 'prismjs/components/prism-java';
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { displayCode, type CodeLine } from '../sim/codegen';
 import type { Phase, Problem, Segment } from '../sim/types';
 import { PhaseMark, PhaseShape } from './bits';
@@ -22,6 +22,7 @@ export function CodePanel({
   hide,
   status = false,
   label = 'Java code',
+  slot,
 }: {
   problem: Problem;
   activeLine: number | null;
@@ -33,6 +34,8 @@ export function CodePanel({
   status?: boolean;
   /** accessible name of the code region; unique when several are on one page */
   label?: string;
+  /** render this in place of a segment (header problems: the learner's check field) */
+  slot?: { role: Segment; node: ReactNode };
 }) {
   const lines = useMemo<CodeLine[]>(() => displayCode(problem), [problem]);
   return (
@@ -61,6 +64,13 @@ export function CodePanel({
                 {' '.repeat(line.indent)}
                 {line.segments.map((seg, k) => {
                   const hot = active && seg.role !== undefined && seg.role === activeSegment;
+                  if (slot && seg.role === slot.role) {
+                    return (
+                      <span key={k} className="seg seg-slot">
+                        {slot.node}
+                      </span>
+                    );
+                  }
                   const hidden = seg.role && hide?.includes(seg.role);
                   const phase = seg.role ? SEGMENT_PHASE[seg.role] : undefined;
                   if (hidden) {

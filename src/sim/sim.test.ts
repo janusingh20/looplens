@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PROBLEMS, SLICE, byId } from '../content/problems';
+import { PROBLEMS, SEQUENCE, byId } from '../content/problems';
 import { MESSAGES, MISCONCEPTION_ORDER } from '../content/feedback';
 import { displayText } from './codegen';
 import { buildSlots, diagnose, diagnoseCount, diagnosePhase, diagnoseValue, expectedValue, PHASES } from './diagnose';
@@ -58,7 +58,8 @@ describe('problem bank', () => {
       'checkpoint', 'checkpoint', 'checkpoint',
     ]);
     expect(new Set(PROBLEMS.map((p) => p.id)).size).toBe(14);
-    expect(SLICE.map((id) => P(id).role)).toEqual(['worked', 'faded', 'faded', 'independent']);
+    expect(SEQUENCE).toEqual(PROBLEMS.map((p) => p.id));
+    expect(PROBLEMS.filter((p) => p.phaseAsk === 'boundary').map((p) => p.id)).toEqual(['P06', 'P07', 'P08', 'P09']);
   });
 
   it('keeps every traced problem short enough for a one to two minute session (C1)', () => {

@@ -38,8 +38,36 @@ No change to the audience, objectives, scope (single, non nested `for` loops), t
 
 | Bar | Status |
 | --- | --- |
-| A first time novice can finish on their own in under 45 minutes | To test in the Milestone 2 beta |
+| A first time novice can finish on their own in under 45 minutes | Not measured: no study this term |
 | At least 12 problems covering all five misconceptions and all objectives | 14 authored; coverage checked by unit tests |
 | Every trace matches real Java | 14 of 14, checked on every push |
 | Each misconception causes its own feedback | Unit tested |
-| Each learner's anonymous log reaches the data sheet | Logged in the browser now; Sheet endpoint ready for Nov 2 |
+| Each learner's anonymous log reaches the data sheet | Every answer is logged in the browser and can be downloaded as CSV; the Sheet endpoint is optional |
+
+## Milestone 2: the rest of the experience
+
+| Feature | What the learner sees | Why it is there | Sources |
+| --- | --- | --- | --- |
+| Pre and post test inside LoopLens | Ten items, Form A or B in random order, a 1 to 4 confidence rating on each, no feedback | Parallel forms in counterbalanced order, so a form difference can't pass for learning; every item maps to an objective the practice targets; confidence separates a stable misconception from a guess | Campbell and Stanley 1963; Biggs 1996; proposal RQ3 |
+| Phase questions fade from P06 | The phase is asked on the first and last passes; the middle passes show it | Fading continues inside practice; the boundary steps, where M3 and M4 live, stay the learner's to predict | Renkl 2003 |
+| Short feedback after the first time | First meeting with a misconception: the whole explanation. After that: one line and the rule, with the whole explanation one click away | Elaborated feedback in manageable units; less to read mid trace once the idea is familiar | Shute 2008 |
+| Write the header (P10, P11) | The learner types the check, LoopLens runs it and shows the trace; any check that gives the target values counts | Transfer from tracing to writing (LO5); feedback describes what the learner's loop actually does | Hattie and Timperley 2007 |
+| Checkpoint (P12 to P14) | Passes, the value that ends the loop, and the output, with no trace table; feedback after all three | Immediate feedback where novices need it, in practice; here the learner retrieves the rules alone first, then sees every answer explained | Shute 2008; Roediger and Karpicke 2006 |
+| Your rule | The learner writes a rule for counting passes and compares it with one way to say it | Generating the rule in their own words; evidence that the counting rule (M1) generalized | Chi 1989 |
+| Boundary rules checklist | Five rules, the ones this learner hit most first, with pre and post scores; copy or print | The summary to keep, framed for the next coding assignment | Proposal, after practice |
+| Progress kept in the browser | Stop after any step, pick up later | Short sessions | Constraint C1 |
+| One file version | `LoopLens.html` runs by double clicking it | No install, no server, no account | Constraint C2 |
+
+## Changes since Milestone 1
+
+1. **Feedback starts short after the first time** (answers the Milestone 1 question on whether the M4 message was too long to read mid trace).
+2. **Phase questions fade from problem 6** (answers the question on whether the phase question should fade or stay only at the boundaries: it stays only at the boundaries).
+3. **The pass count reveal stays after the trace,** since the trace is the evidence that tests the prediction; the counting rule prompt at the end now asks for the rule itself.
+4. **The evaluation stays a plan** (answers the question on whether Predict versus Watch is worth it with about 15 learners per group). No study runs this term; both forms, the Watch condition, and the log are built so the plan can run as written.
+
+## Changes since the proposal
+
+1. **The tests run inside LoopLens**, so the whole session is one link or one file with no account, and form order and scoring are automatic.
+2. **No surveys, consent form, or beta study this term.** The classmate beta becomes this milestone's peer review, plus an end to end check of every path before release. The usability survey is cut with the study.
+3. **Fading inside practice and short repeat feedback** were added (above).
+4. **Unchanged:** the audience, the objectives, single non nested `for` loops, the technology, and the evaluation design, which stays a plan for the final report.

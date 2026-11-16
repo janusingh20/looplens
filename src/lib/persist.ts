@@ -2,16 +2,16 @@ import { byId } from '../content/problems';
 import { initSession, type SessionState } from '../sim/session';
 import { simulate } from '../sim/simulate';
 
-// Progress survives a reload in the same tab (sessionStorage), so an
-// accidental refresh doesn't wipe a learner's work. Anything that doesn't
-// match the current problem bank exactly is dropped instead of trusted.
+// Problem attempts are kept in this browser (localStorage), next to the
+// journey, so a learner can close the tab and pick up later (constraint C1).
+// Anything that doesn't match the current problem bank exactly is dropped
+// instead of trusted.
 
-const KEY = 'looplens.sessions.v1';
+const KEY = 'looplens.sessions.v2';
 
-export function loadSessions(): Record<string, SessionState> {
+export function parseSessions(raw: string | null): Record<string, SessionState> {
+  if (!raw) return {};
   try {
-    const raw = sessionStorage.getItem(KEY);
-    if (!raw) return {};
     const data = JSON.parse(raw) as Record<string, SessionState>;
     const out: Record<string, SessionState> = {};
     for (const [key, s] of Object.entries(data)) {
@@ -32,9 +32,17 @@ export function loadSessions(): Record<string, SessionState> {
   }
 }
 
+export function loadSessions(): Record<string, SessionState> {
+  try {
+    return parseSessions(localStorage.getItem(KEY));
+  } catch {
+    return {};
+  }
+}
+
 export function saveSessions(all: Record<string, SessionState>) {
   try {
-    sessionStorage.setItem(KEY, JSON.stringify(all));
+    localStorage.setItem(KEY, JSON.stringify(all));
   } catch {
     /* storage blocked or full: progress just won't survive a reload */
   }

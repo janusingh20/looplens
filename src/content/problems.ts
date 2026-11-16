@@ -2,7 +2,8 @@ import type { Problem } from '../sim/types';
 
 // The LoopLens problem bank: 14 problems in the order a learner meets them.
 // 1 worked example, 2 faded examples, 8 independent problems (6 tracing and
-// 2 header problems), and a 3 problem checkpoint.
+// 2 header problems), and a 3 problem checkpoint. From P06 on, the phase is
+// asked only on the first and last passes (phaseAsk: 'boundary').
 
 export const PROBLEMS: Problem[] = [
   {
@@ -96,6 +97,7 @@ export const PROBLEMS: Problem[] = [
     id: 'P06',
     title: 'Landing on the bound',
     role: 'independent',
+    phaseAsk: 'boundary',
     v: 'i',
     decls: [{ name: 'count', init: 0 }],
     start: 0,
@@ -112,6 +114,7 @@ export const PROBLEMS: Problem[] = [
     id: 'P07',
     title: 'Tripling',
     role: 'independent',
+    phaseAsk: 'boundary',
     v: 'i',
     decls: [{ name: 'sum', init: 0 }],
     start: 1,
@@ -128,6 +131,7 @@ export const PROBLEMS: Problem[] = [
     id: 'P08',
     title: 'A loop that never starts',
     role: 'independent',
+    phaseAsk: 'boundary',
     v: 'i',
     decls: [{ name: 'sum', init: 0 }],
     start: 8,
@@ -144,6 +148,7 @@ export const PROBLEMS: Problem[] = [
     id: 'P09',
     title: 'Exactly one pass',
     role: 'independent',
+    phaseAsk: 'boundary',
     v: 'i',
     decls: [{ name: 'sum', init: 0 }],
     start: 5,
@@ -192,7 +197,7 @@ export const PROBLEMS: Problem[] = [
   },
   {
     id: 'P12',
-    title: 'Checkpoint: steps of four',
+    title: 'Steps of four',
     role: 'checkpoint',
     v: 'i',
     decls: [{ name: 'sum', init: 0 }],
@@ -208,7 +213,7 @@ export const PROBLEMS: Problem[] = [
   },
   {
     id: 'P13',
-    title: 'Checkpoint: counting down by fives',
+    title: 'Counting down by fives',
     role: 'checkpoint',
     v: 'i',
     decls: [{ name: 'count', init: 0 }],
@@ -224,7 +229,7 @@ export const PROBLEMS: Problem[] = [
   },
   {
     id: 'P14',
-    title: 'Checkpoint: an empty product',
+    title: 'An empty product',
     role: 'checkpoint',
     v: 'i',
     decls: [{ name: 'product', init: 1 }],
@@ -242,5 +247,8 @@ export const PROBLEMS: Problem[] = [
 
 export const byId = (id: string): Problem | undefined => PROBLEMS.find((p) => p.id === id);
 
-/** Problems live in the Milestone 1 slice, in order. */
-export const SLICE: string[] = ['P01', 'P02', 'P03', 'P04'];
+/** Every problem, in the order a learner meets them (all live since Milestone 2). */
+export const SEQUENCE: string[] = PROBLEMS.map((p) => p.id);
+
+/** Problem number (1 based) as the learner sees it. */
+export const problemNumber = (id: string) => SEQUENCE.indexOf(id) + 1;

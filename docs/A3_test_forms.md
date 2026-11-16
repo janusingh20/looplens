@@ -1,6 +1,6 @@
-# A3 pre test and post test (draft, Milestone 1)
+# A3 pre test and post test
 
-Two parallel forms, A and B, of ten items each. Half of the participants take Form A before practice and Form B after; the other half take them in the opposite order, so a difference between forms cannot pass for learning. In the full experience these screens live inside LoopLens (Milestone 2); this file is the content draft and answer key.
+Two parallel forms, A and B, of ten items each. Half of the participants take Form A before practice and Form B after; the other half take them in the opposite order, so a difference between forms cannot pass for learning. Since Milestone 2 these screens live inside LoopLens (one item per screen, with the confidence rating under each); this file is the content and the answer key.
 
 Every answer key below was produced by running the code on OpenJDK 21, not worked out by hand.
 
@@ -217,7 +217,8 @@ Header answers are scored by running the learner's check, so any check that prod
 * **Confident versus unsure errors:** for each misconception, count signature answers given at confidence 3 or 4 (stable misconception) and at 1 or 2 (gap). This feeds RQ3 in the evaluation plan.
 * Learners scoring 9 or 10 on the pre test are analyzed separately (ceiling).
 
-## Still to do (Milestone 2)
+## Status
 
-* Build both forms as screens inside LoopLens, with the confidence rating under each item and random assignment of form order.
-* Pilot both forms with two or three classmates to check that A and B are similar in difficulty; adjust any item that one group finds much harder.
+* Built inside LoopLens since Milestone 2: random form order, one item per screen, confidence on every item, no feedback, scored automatically (`src/content/tests.ts`).
+* Every key, every accepted header check, and every listed signature is checked on OpenJDK by `npm run verify:java`.
+* Not yet done: piloting the two forms for equal difficulty, which needs learners (the evaluation stays a plan this term).

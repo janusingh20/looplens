@@ -4,8 +4,9 @@ import { MISCONCEPTIONS } from '../content/feedback';
 import { bodyCode, condCode, initCode, updCode } from '../sim/codegen';
 import { PHASE_NAME, valueColumn, valueKind } from '../sim/diagnose';
 import { currentSlot, visibleRows, type RowView, type SessionState, type SlotRecord } from '../sim/session';
-import type { Answer, Phase, Problem, Row, Trace, Verdict } from '../sim/types';
+import type { Answer, MisconceptionId, Phase, Problem, Row, Trace, Verdict } from '../sim/types';
 import { DesignNote, fromControl, fromTyping, Kbd, PhaseMark, Rich, SettleButton, useKeys } from './bits';
+import { Explanation } from './Feedback';
 import { BoolChoice, PHASE_KEYS, PHASE_ORDER, PhaseChoice, TypedAnswer } from './Inputs';
 
 // The trace table is where everything happens, like a desk check on paper:
@@ -123,9 +124,11 @@ export interface LedgerProps {
   onAnswer: (a: Answer) => void;
   onContinue: () => void;
   onNext: () => void;
+  /** misconceptions the learner met on earlier problems: their feedback starts with the one line version */
+  brief?: MisconceptionId[];
 }
 
-export function Ledger({ p, t, s, onAnswer, onContinue, onNext }: LedgerProps) {
+export function Ledger({ p, t, s, onAnswer, onContinue, onNext, brief = [] }: LedgerProps) {
   const cols = columns(p);
   const width = cols.length + 2;
   const views = visibleRows(t, s);
@@ -320,22 +323,17 @@ export function Ledger({ p, t, s, onAnswer, onContinue, onNext }: LedgerProps) {
     const rec = s.records[s.cur];
     const row = t.rows[current.row];
     if (rec?.verdict) {
-      const m = rec.verdict.misconception ? MISCONCEPTIONS[rec.verdict.misconception] : null;
+      const mc = rec.verdict.misconception;
+      const metHere = s.records.slice(0, s.cur).some((r) => r?.verdict && !r.verdict.correct && r.verdict.misconception === mc);
+      const short = mc !== null && (brief.includes(mc) || metHere);
       note = (
         <tr key={`wrong-${s.cur}`} ref={anchor} className="row-note is-wrong">
           <td />
           <td colSpan={width - 1}>
             <div className="note">
               <DesignNote cite="VanLehn 2011; Aleven 2009; Hattie 2007">Step level feedback from authored wrong steps (example tracing). It names the misconception and explains the process, not just the answer.</DesignNote>
-              <NoteTag verdict={rec.verdict} phase={row.phase} />
-              <p className="note-msg">
-                <Rich text={rec.verdict.message} />
-              </p>
-              {m && (
-                <p className="note-rule">
-                  <span className="rule-label">Rule</span> <Rich text={m.rule} />
-                </p>
-              )}
+              {short && <DesignNote cite="Shute 2008">Met before, so the feedback starts with one line and the rule. The full explanation is one click away.</DesignNote>}
+              <Explanation misconception={mc} headline={rec.verdict.headline} message={rec.verdict.message} brief={short} tag={<NoteTag verdict={rec.verdict} phase={row.phase} />} />
               <div className="note-actions">
                 <SettleButton onClick={onContinue} autoFocus>
                   Continue
@@ -452,10 +450,11 @@ export function Ledger({ p, t, s, onAnswer, onContinue, onNext }: LedgerProps) {
 }
 
 /** A finished trace with every value shown, for the problem bank. */
-export function StaticTrace({ p, t }: { p: Problem; t: Trace }) {
+export function StaticTrace({ p, t, caption }: { p: Problem; t: Trace; caption?: string }) {
   const cols = columns(p);
   return (
     <table className="ledger is-static">
+      {caption && <caption className="sr-only">{caption}</caption>}
       <thead>
         <tr>
           <th scope="col" className="c-step">

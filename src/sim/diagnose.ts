@@ -12,7 +12,7 @@
 import { bodyCode, condCode, initCode, updCode } from './codegen';
 import { applyBody, applyUpdate, compare, countsUp, flipStrictness, simulate } from './simulate';
 import type { Answer, MisconceptionId, Phase, Problem, Row, Slot, Trace, Verdict } from './types';
-import { MESSAGES, type Ctx } from '../content/feedback';
+import { HEADLINES, MESSAGES, type Ctx } from '../content/feedback';
 
 export const PHASES: Phase[] = ['init', 'check', 'body', 'update', 'exit'];
 
@@ -32,6 +32,16 @@ export function askable(p: Problem, row: Row): boolean {
   return row.phase !== 'exit' || p.after.length > 0;
 }
 
+/** Is the phase of this row asked (independent problems)? With phaseAsk 'boundary', only the
+ *  first pass and the last pass ask for it; the middle passes show it. Rows 1 to 4 are the
+ *  first check, body, update, and the second check; from the last body on is the loop's end. */
+export function phaseAsked(p: Problem, t: Trace, r: number): boolean {
+  if (r <= 0) return false;
+  if (p.phaseAsk !== 'boundary' || t.passes <= 1) return true;
+  const lastBody = t.rows.findIndex((x) => x.lastBody);
+  return r <= 4 || r >= lastBody;
+}
+
 export function buildSlots(p: Problem, t: Trace, mode: 'worked' | 'faded' | 'independent' | 'watch'): Slot[] {
   const slots: Slot[] = [];
   if (mode === 'worked' || mode === 'watch') return slots;
@@ -44,7 +54,7 @@ export function buildSlots(p: Problem, t: Trace, mode: 'worked' | 'faded' | 'ind
   }
   slots.push({ kind: 'count', row: -1 });
   t.rows.forEach((row, r) => {
-    if (r > 0) slots.push({ kind: 'phase', row: r });
+    if (phaseAsked(p, t, r)) slots.push({ kind: 'phase', row: r });
     if (askable(p, row)) slots.push({ kind: 'value', row: r });
   });
   return slots;
@@ -242,13 +252,16 @@ function verdict(
 ): Verdict {
   c.given = formatAnswer(given);
   const build = MESSAGES[variant];
+  const message = build ? build(c) : '';
+  const head = HEADLINES[variant];
   return {
     correct,
     expected: formatAnswer(expected),
     given: formatAnswer(given),
     misconception,
     variant,
-    message: build ? build(c) : '',
+    message,
+    headline: head ? head(c) : message,
     explainsEnd: explainsEnd || undefined,
   };
 }
@@ -428,8 +441,29 @@ function lastPassing(p: Problem): number | null {
     case '>=':
       return p.bound;
     case '!=':
+    case '==':
       return null;
   }
+}
+
+/** Checkpoint question: the value of the loop variable in the check that ends the loop. */
+export function diagnoseFinal(p: Problem, t: Trace, n: number): Verdict {
+  const expected: Answer = { kind: 'number', value: t.finalI };
+  const given: Answer = { kind: 'number', value: n };
+  const finalRow = t.rows.findIndex((x) => x.finalCheck);
+  const c = rowCtx(p, t, finalRow);
+  c.iBefore = t.bodyValues.length ? t.bodyValues[t.bodyValues.length - 1] : null;
+  c.iAfter = t.finalI;
+  if (n === t.finalI) return verdict(true, expected, given, 'right.final', null, c);
+  const matches: { id: MisconceptionId; variant: string }[] = [];
+  if (t.passes === 0) {
+    if (n === applyUpdate(p.start, p.update)) matches.push({ id: 'M5', variant: 'M5.final' });
+  } else {
+    if (n === t.bodyValues[t.bodyValues.length - 1]) matches.push({ id: 'M4', variant: 'M4.final.lastBody' });
+    else if (n === p.bound || n === lastPassing(p)) matches.push({ id: 'M4', variant: 'M4.final.bound' });
+  }
+  const m = matches[0] ?? null;
+  return verdict(false, expected, given, m ? m.variant : 'generic.final', m ? m.id : null, c);
 }
 
 export function diagnose(p: Problem, t: Trace, slot: Slot, answer: Answer): Verdict {

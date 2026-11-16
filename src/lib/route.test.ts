@@ -4,8 +4,13 @@ import { href, parseRoute, type Route } from './route';
 describe('hash routes', () => {
   const routes: Route[] = [
     { name: 'start' },
+    { name: 'pretest' },
     { name: 'orientation' },
     { name: 'problem', index: 3 },
+    { name: 'problem', index: 14 },
+    { name: 'checkpoint' },
+    { name: 'posttest' },
+    { name: 'rule' },
     { name: 'done' },
     { name: 'bank' },
     { name: 'try', id: 'P07' },

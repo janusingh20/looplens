@@ -19,6 +19,8 @@ export function compare(a: number, op: CmpOp, b: number): boolean {
       return a >= b;
     case '!=':
       return a !== b;
+    case '==':
+      return a === b;
   }
 }
 
@@ -34,6 +36,7 @@ export function flipStrictness(op: CmpOp): CmpOp | null {
     case '>=':
       return '>';
     case '!=':
+    case '==':
       return null;
   }
 }

@@ -180,6 +180,44 @@ export const MESSAGES: Record<string, (c: Ctx) => string> = {
   // there would give away the step that follows.
   'right.finalUpdate': (c) => `Right. The update runs after every pass, so \`${c.v}\` is now ${c.iAfter}.`,
   'right.boundIncluded': (c) => `Right. \`${c.op}\` lets the bound through: \`${c.condInst}\` is true.`,
+
+  // checkpoint: the value of the loop variable in the check that ends the loop
+  'right.final': (c) => `Right. The loop ends when \`${c.condInst}\` comes out false.`,
+  'M4.final.lastBody': (c) =>
+    `Not quite. ${c.iBefore} is the last value the body used, but the update still runs after that pass: \`${c.upd}\` makes \`${c.v}\` ${c.iAfter}, and \`${c.condInst}\` is the check that ends the loop.`,
+  'M4.final.bound': (c) =>
+    `Not quite. The loop variable doesn't stop at the bound. After the last pass, \`${c.upd}\` takes \`${c.v}\` from ${c.iBefore} to ${c.iAfter}, and only then does \`${c.condInst}\` come out false.`,
+  'M5.final': (c) =>
+    `Not quite. The first check is already false, so the body never runs and the update never runs either. \`${c.v}\` is still ${c.start} when \`${c.condInst}\` ends the loop.`,
+  'generic.final': (c) => `Not quite. The loop ends when \`${c.condInst}\` comes out false, so \`${c.v}\` is ${c.i} in that check.`,
+};
+
+// One line versions. The first time a learner meets a misconception they get
+// the whole message; after that, this line and the rule, with the whole
+// message one click away. Variants without a headline are already one line.
+export const HEADLINES: Record<string, (c: Ctx) => string> = {
+  'M1.count': (c) => (c.up ? `The bound says when to stop, not how many passes: the body saw \`${c.v}\` = ${c.values}.` : `The start isn't the number of passes: the body saw \`${c.v}\` = ${c.values}.`),
+  'M2.count': (c) => `The body ran ${times(c.passes)}, with \`${c.v}\` = ${c.values}. You counted as if the check were \`${c.condOther}\`.`,
+  'M5.count': () => `The body runs 0 times: the very first check is already false.`,
+  'M3.checkFirst': () => `The check runs before the body, even on the first pass.`,
+  'M3.updateLater': (c) => `The update waits until a pass of the body is done. After \`${c.init}\` comes the check.`,
+  'M3.bodyBeforeUpdate': () => `The check was true, so the body runs next. The update waits.`,
+  'M3.updateBeforeCheck': (c) => `After the body comes the update, \`${c.upd}\`, then the next check.`,
+  'M3.checkEveryPass': () => `After the update, Java checks again before every pass.`,
+  'M4.updateOnLastPass': (c) => `The update \`${c.upd}\` still runs after the last pass, then one more check.`,
+  'M5.zeroPasses': () => `The first check was false, so the body never runs.`,
+  'M3.updateFirst': (c) => `\`${c.init}\` runs once, so \`${c.v}\` starts at ${c.start}.`,
+  'M2.strictAsInclusive': (c) => `\`${c.condInst}\` is false: \`${c.op}\` stops before the bound.`,
+  'M2.inclusiveAsStrict': (c) => `\`${c.condInst}\` is true: \`${c.op}\` lets the bound through.`,
+  'M5.firstCheckFalse': (c) => `\`${c.condInst}\` is false before the first pass, so the body never runs.`,
+  'M3.bodyUsesUpdatedI': (c) => `The body uses \`${c.v}\` = ${c.i}. The update hasn't run yet.`,
+  'M4.unchanged': (c) => `The update runs after the last pass too, so \`${c.v}\` becomes ${c.iAfter}.`,
+  'M4.stopsAtBound': (c) => `The update ignores the bound: \`${c.upd}\` turns ${c.iBefore} into ${c.iAfter}.`,
+  'M2.output': (c) => `Line ${c.line} prints ${c.out}. Your answer fits a loop with \`${c.condOther}\`.`,
+  'M5.output': (c) => `The body never ran, so \`${c.outName}\` keeps its starting value: ${c.out}.`,
+  'M4.final.lastBody': (c) => `After the last pass, \`${c.upd}\` still runs: \`${c.v}\` ends at ${c.iAfter}, not ${c.iBefore}.`,
+  'M4.final.bound': (c) => `\`${c.v}\` doesn't stop at the bound: it goes from ${c.iBefore} to ${c.iAfter}.`,
+  'M5.final': (c) => `The body never runs, so \`${c.v}\` is still ${c.start}.`,
 };
 
 function cap(x: string) {

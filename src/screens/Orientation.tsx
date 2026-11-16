@@ -4,7 +4,6 @@ import { Anatomy, PhaseCycle } from '../components/Diagrams';
 import { BoolChoice, TypedAnswer } from '../components/Inputs';
 import { announce } from '../lib/announce';
 import { log } from '../lib/log';
-import { href } from '../lib/route';
 
 // Orientation: the four phases as subgoal labels, then two warm ups that
 // check the prerequisites tracing depends on (constraint C4).
@@ -41,7 +40,7 @@ function WarmUp({ n, children, review, right, answer }: { n: number; children: R
   );
 }
 
-export function Orientation() {
+export function Orientation({ onDone }: { onDone: () => void }) {
   return (
     <main className="page orient" id="main">
       <h1>Every for loop runs in four phases, then exits</h1>
@@ -93,9 +92,9 @@ export function Orientation() {
       </section>
 
       <div className="orient-actions">
-        <a className="btn btn-primary btn-lg" href={href({ name: 'problem', index: 1 })}>
+        <button type="button" className="btn btn-primary btn-lg" onClick={onDone}>
           Start the worked example
-        </a>
+        </button>
       </div>
     </main>
   );

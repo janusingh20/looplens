@@ -9,7 +9,7 @@
 //      CI runs on OpenJDK to check the trace
 // so the code on screen and the trace can never disagree.
 
-export type CmpOp = '<' | '<=' | '>' | '>=' | '!=';
+export type CmpOp = '<' | '<=' | '>' | '>=' | '!=' | '==';
 
 export type LoopUpdate =
   | { kind: 'inc' } // i++
@@ -57,6 +57,9 @@ export interface Problem {
   why: string;
   /** faded examples: first step (1 based) the learner predicts; earlier steps are worked out */
   fadeFrom?: number;
+  /** independent problems: 'boundary' asks for the phase only on the first and last passes
+   *  (the middle passes show it), a fading step added after Milestone 1 feedback */
+  phaseAsk?: 'all' | 'boundary';
   /** header problems (LO5): the learner writes the check so the body sees exactly these values.
    *  The problem's own op and bound are the reference solution. */
   header?: { prompt: string; values: number[] };
@@ -130,6 +133,8 @@ export interface Verdict {
   variant: string;
   /** feedback text; `backticks` mark code */
   message: string;
+  /** one line version of the message, shown alone once the learner has met this misconception before */
+  headline: string;
   /** when true, the message already explained how the loop ends, so the
    *  remaining in loop steps are shown instead of asked */
   explainsEnd?: boolean;

@@ -21,8 +21,11 @@ function taskText(p: Problem, s: SessionState): string {
     case 'faded':
       return `Steps 1 to ${s.shown} are worked out for you. Read them, then predict the rest of the trace, one step at a time.`;
     case 'independent':
-      return 'Predict how many times the body will run, then trace the loop yourself: pick the phase that runs next and predict what it does.';
+      return p.phaseAsk === 'boundary'
+        ? 'Predict how many times the body will run, then trace the loop. From here on, LoopLens fills in the phase for the middle passes; you still call the phase on the first and last passes, where the mistakes happen.'
+        : 'Predict how many times the body will run, then trace the loop yourself: pick the phase that runs next and predict what it does.';
     case 'watch':
+      if (p.role === 'header' && p.header) return `Here is a check that makes the body run with ${p.v} = ${p.header.values.join(', ')}. Step through the trace one step at a time.`;
       return p.role === 'worked' ? '' : 'Step through the trace one step at a time.';
   }
 }
@@ -163,6 +166,7 @@ export function ProblemScreen({
   onNext,
   nextLabel,
   onRestart,
+  brief = [],
 }: {
   p: Problem;
   t: Trace;
@@ -171,6 +175,8 @@ export function ProblemScreen({
   onNext: () => void;
   nextLabel: string;
   onRestart: () => void;
+  /** misconceptions met on earlier problems */
+  brief?: MisconceptionId[];
 }) {
   const startedAt = useRef<{ cur: number; at: number }>({ cur: -1, at: performance.now() });
   if (startedAt.current.cur !== s.cur) startedAt.current = { cur: s.cur, at: performance.now() };
@@ -217,6 +223,7 @@ export function ProblemScreen({
           <h1>{p.title}</h1>
           {task && <p className="prob-task">{task}</p>}
           {s.mode !== 'watch' && <DesignNote cite="Renkl 2003; Collins 1989">Worked example, then faded examples, then on your own: support is removed one step at a time.</DesignNote>}
+          {s.mode === 'independent' && p.phaseAsk === 'boundary' && <DesignNote cite="Renkl 2003; Milestone 1 feedback">Fading continues inside practice: from problem 6, the phase is asked only on the first and last passes.</DesignNote>}
           {s.mode === 'watch' && <DesignNote cite="Naps 2002; Hundhausen 2002">Watch condition for the evaluation: same problems and trace table, no predictions and no feedback.</DesignNote>}
         </header>
 
@@ -320,7 +327,7 @@ export function ProblemScreen({
           <DesignNote cite="Sweller 1998">The trace table holds every value, so working memory doesn't have to.</DesignNote>
           {predictMode && <DesignNote cite="Chi and Wylie 2014; Naps 2002; Hundhausen 2002">Predict before Java reveals the step: constructive, not just active, engagement.</DesignNote>}
         </div>
-        <Ledger p={p} t={t} s={s} onAnswer={answer} onContinue={() => act({ type: 'continue' })} onNext={() => act({ type: 'next' })} />
+        <Ledger p={p} t={t} s={s} onAnswer={answer} onContinue={() => act({ type: 'continue' })} onNext={() => act({ type: 'next' })} brief={brief} />
       </div>
     </main>
   );

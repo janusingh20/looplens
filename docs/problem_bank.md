@@ -2,7 +2,7 @@
 
 Generated from `src/content/problems.ts` by `npm run bank:md`. Every trace below is produced by the simulator and checked against OpenJDK 21 in CI.
 
-The Milestone 1 slice is P01, P02, P03, P04.
+All 14 problems are live in the learner's journey, in this order. From P06 on, the phase is asked only on the first and last passes.
 
 | Problem | Role | Objectives | Targets | Trace |
 | --- | --- | --- | --- | --- |
@@ -17,9 +17,9 @@ The Milestone 1 slice is P01, P02, P03, P04.
 | P09 Exactly one pass | On your own | LO2, LO3 | M2, M4 | The body runs once with i = 5; i ends at 6; prints 5. |
 | P10 Write the header: 3, 6, 9, 12 | Write the header (LO5) | LO5 | M2, M4 | The body runs 4 times with i = 3, 6, 9, 12; i ends at 15; prints 3 6 9 12. |
 | P11 Write the header: 10, 7, 4, 1 | Write the header (LO5) | LO5 | M2, M4 | The body runs 4 times with i = 10, 7, 4, 1; i ends at -2; prints 10 7 4 1. |
-| P12 Checkpoint: steps of four | Checkpoint | LO2, LO3, LO4 | M1, M4 | The body runs 5 times with i = 3, 7, 11, 15, 19; i ends at 23; prints 55. |
-| P13 Checkpoint: counting down by fives | Checkpoint | LO2, LO3, LO4 | M2, M4 | The body runs 4 times with i = 20, 15, 10, 5; i ends at 0; prints 4. |
-| P14 Checkpoint: an empty product | Checkpoint | LO2, LO4 | M5 | The body never runs; i ends at 4; prints 1. |
+| P12 Steps of four | Checkpoint | LO2, LO3, LO4 | M1, M4 | The body runs 5 times with i = 3, 7, 11, 15, 19; i ends at 23; prints 55. |
+| P13 Counting down by fives | Checkpoint | LO2, LO3, LO4 | M2, M4 | The body runs 4 times with i = 20, 15, 10, 5; i ends at 0; prints 4. |
+| P14 An empty product | Checkpoint | LO2, LO4 | M5 | The body never runs; i ends at 4; prints 1. |
 
 ## P01 Adding up 1, 2, 3
 
@@ -317,7 +317,7 @@ for (int i = 10; i > 0; i -= 3) {
 | 14 | check | -2 | false |  |
 | 15 | exit |  |  |  |
 
-## P12 Checkpoint: steps of four
+## P12 Steps of four
 
 **Checkpoint.** Unscaffolded: number of passes (5), the value that ends the loop (23), and the output (55). No trace table and no feedback until all three checkpoint problems are submitted.
 
@@ -350,7 +350,7 @@ System.out.println(sum);
 | 17 | check | 23 | false | 55 |  |
 | 18 | exit |  |  | 55 | `55` |
 
-## P13 Checkpoint: counting down by fives
+## P13 Counting down by fives
 
 **Checkpoint.** Unscaffolded countdown with >=: 4 passes, ends at i = 0. With > it would be 3 passes (M2); ending at 5 is M4.
 
@@ -380,7 +380,7 @@ System.out.println(count);
 | 14 | check | 0 | false | 4 |  |
 | 15 | exit |  |  | 4 | `4` |
 
-## P14 Checkpoint: an empty product
+## P14 An empty product
 
 **Checkpoint.** Unscaffolded zero pass loop: prints 1 because the body never runs (M5).
 

@@ -11,7 +11,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "verify:java": "tsx scripts/verify-java.ts",
-    "bank:md": "tsx scripts/export-bank.ts"
+    "bank:md": "tsx scripts/export-bank.ts",
+    "build:file": "npm run build && tsx scripts/single-file.ts"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.0",

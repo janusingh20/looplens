@@ -82,14 +82,14 @@ export function DesignNote({ children, cite }: { children: ReactNode; cite: stri
   const on = useContext(NotesContext);
   if (!on) return null;
   return (
-    <aside className="design-note" aria-label="Design note">
+    <div className="design-note" role="note" aria-label="Design note">
       <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
         <path d="M2 2.5h4.5A1.5 1.5 0 0 1 8 4v9.5A1.5 1.5 0 0 0 6.5 12H2zM14 2.5H9.5A1.5 1.5 0 0 0 8 4v9.5A1.5 1.5 0 0 1 9.5 12H14z" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
       </svg>
       <span>
         {children} <cite>{cite}</cite>
       </span>
-    </aside>
+    </div>
   );
 }
 
