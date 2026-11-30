@@ -13,6 +13,7 @@ export type Route =
   | { name: 'rule' }
   | { name: 'done' }
   | { name: 'bank' }
+  | { name: 'evaluation' }
   | { name: 'try'; id: string };
 
 export function parseRoute(hash: string): Route {
@@ -37,6 +38,8 @@ export function parseRoute(hash: string): Route {
       return { name: 'done' };
     case 'bank':
       return { name: 'bank' };
+    case 'evaluation':
+      return { name: 'evaluation' };
     case 'try':
       return b ? { name: 'try', id: b.toUpperCase() } : { name: 'bank' };
     default:
@@ -64,6 +67,8 @@ export function href(r: Route): string {
       return '#done';
     case 'bank':
       return '#bank';
+    case 'evaluation':
+      return '#evaluation';
     case 'try':
       return `#try-${r.id.toLowerCase()}`;
   }

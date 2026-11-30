@@ -107,6 +107,11 @@ function JumpMenu({ condition, onCondition }: { condition: Condition; onConditio
                 </a>
               </li>
               <li>
+                <a href={href({ name: 'evaluation' })} onClick={close}>
+                  Evaluation plan and analysis
+                </a>
+              </li>
+              <li>
                 <a href={href({ name: 'start' })} onClick={close}>
                   Start page
                 </a>

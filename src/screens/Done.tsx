@@ -109,6 +109,11 @@ export function Done({
           )}
         </section>
       )}
+      {watch && finished && (
+        <p className="recap">
+          You used the step through version. <a href="?condition=predict#problem-1">Try the full version</a>, with predictions and feedback on every step.
+        </p>
+      )}
       {!watch && stepsAsked > 0 && (
         <p className="recap">
           You made <strong>{stepsAsked}</strong> step {stepsAsked === 1 ? 'prediction' : 'predictions'} in practice and got <strong>{stepsRight}</strong> right on the first try.

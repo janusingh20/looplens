@@ -2,13 +2,26 @@
 
 A step based tracing tutor for Java `for` loop boundaries. The learner predicts every step of a short loop before Java runs it: which phase runs next, and what it does. When a prediction is off, LoopLens names the misconception behind it and explains the step with the real values.
 
-CS6460 Educational Technology, Fall 2026.
+CS6460 Educational Technology, Fall 2026. **Version 1.0, frozen for evaluation** (Milestone 3, see [`CHANGELOG.md`](CHANGELOG.md)).
 
 **To run it, open `LoopLens.html` in any browser.** It is the whole app in one file: no install, no server, no account. (`npm run build:file` makes it.)
 
 **Live site:** the link under About on this repo's GitHub page.
 
-## What is in Milestone 2: the full experience
+## What is new in Milestone 3: the evaluation
+
+| Piece | What it does | Status |
+| --- | --- | --- |
+| Evaluation page | `#evaluation` (start page, or Jump to): the design, RQ1 to RQ4, the alignment table, and how each result would be read | Done |
+| The analysis, run | Every analysis step of the plan on a log: Wilcoxon signed rank, rank biserial, normalized gain (RQ1); Mann Whitney U on gains with a bootstrap interval (RQ2); learning curves for M1 to M5 and sure versus unsure errors (RQ3); time per screen, completion, drop off (RQ4); a Form A versus Form B check | Done |
+| Three data sources | A simulated study (24 made up participants, labeled as not results), this browser's log, or JSON logs exported from other browsers; one row per participant CSV for the ANCOVA in R | Done |
+| Study link | `LoopLens.html?study` assigns Predict or Watch at random, once per browser; Watch participants are offered the full version at the end | Done |
+| Frozen version 1.0 | Problems, feedback messages, and test items stay fixed while data is collected | Done |
+| Evaluation file | [`docs/evaluation_plan.md`](docs/evaluation_plan.md): the plan, both forms, the analysis steps, and how to run them | Done |
+
+No study runs this term: the evaluation is the plan for the final report, and every step of it is built and tested.
+
+## The full experience (Milestone 2, unchanged in 1.0)
 
 | Stage | What the learner does | Status |
 | --- | --- | --- |
@@ -25,14 +38,14 @@ CS6460 Educational Technology, Fall 2026.
 | Watch condition | Same problems and table, no predictions, no feedback (Jump to menu with design notes on, or `?condition=watch`) | Done |
 | Java check | All 14 traces and all 20 test answer keys run on OpenJDK 21 and match | Done |
 
-## Changes since Milestone 1
+## Changes since Milestone 2
 
-Each one answers a question asked in the Milestone 1 video.
-
-1. **Shorter feedback the second time.** The first time a learner meets a misconception, the full explanation shows. After that, one line and the rule, with the full explanation one click away (Shute 2008: elaborated feedback in manageable units).
-2. **Phase questions fade from problem 6.** The phase is asked only on the first and last passes, where M3 and M4 show up; the middle passes show it (Renkl 2003). Problem 6 drops from 30 predictions to 24.
-3. **The pass count stays hidden until after the trace,** and the new counting rule prompt at the end has the learner state the rule in their own words.
-4. **The evaluation stays a plan.** No study runs this term. Everything it needs is built: both test forms, the Watch condition, and the log.
+1. **The evaluation is built, not only written:** the Evaluation page runs every analysis step of the plan.
+2. **Checkpoint feedback stays after all three answers** (retrieval first; RQ3 compares the checkpoint across conditions).
+3. **Short repeat feedback stays;** the learning curves will show whether a misconception keeps coming back after the short version.
+4. **Form difficulty is checked** on the pre test, item pair by item pair.
+5. **Six problems on your own stay;** RQ4 measures the time on each screen, and the proposal's cut order still stands if a session runs long.
+6. **One anonymous id per participant,** kept until Start over, and a **study link** with random assignment.
 
 ## The five misconceptions
 
@@ -47,6 +60,7 @@ Each one answers a question asked in the Milestone 1 video.
 ## Demo tools (for the video and for reviewers)
 
 * **Design notes** (top right) shows the course concept behind each part of the screen, and adds a **Jump to** menu with every stage and a Predict or Watch switch.
+* `#evaluation` is the evaluation plan and the analysis; it opens on the simulated study.
 * Without design notes, a learner can only go as far as they have reached.
 * `#bank` lists all 14 problems with their OpenJDK result, both test forms with their keys, every feedback message (full and one line), and the anonymous event log.
 * Progress is kept in this browser. **Start over** on the start page or the summary clears it; a private window also starts fresh.
@@ -60,7 +74,7 @@ Needs Node 22.12 or newer. The Java check also needs a JDK (17 or newer).
 ```bash
 npm ci
 npm run dev           # http://localhost:5173
-npm test              # simulator, misconception rules, header checks, test scoring, journey state
+npm test              # simulator, misconception rules, header checks, test scoring, journey state, evaluation statistics
 npm run verify:java   # runs every problem and every test key on your JDK
 npm run build:file    # builds LoopLens.html, the one file version
 ```
@@ -75,6 +89,10 @@ The workflow in `.github/workflows/ci.yml` runs the same check, the tests, and t
 
 LoopLens is an example tracing tutor (Aleven 2009): it compares each prediction with the correct step and with authored wrong steps. The wrong steps come from five buggy rules, one per misconception, applied to the true state at every step (`src/sim/diagnose.ts`). A wrong answer that matches a buggy rule gets that misconception's message, filled in with the real values (`src/content/feedback.ts`). Header checks are judged by running them (`src/sim/header.ts`); checkpoint answers go through the same buggy rules.
 
+## How the evaluation works
+
+`src/eval/participants.ts` turns any LoopLens log into one record per participant, `src/eval/analyze.ts` runs the plan's analysis steps on those records, and `src/eval/stats.ts` holds the statistics, checked against SciPy in `src/eval/eval.test.ts`. `src/eval/simulate.ts` generates the simulated study for a dry run. The page shows the results and offers a CSV for R; [`docs/evaluation_plan.md`](docs/evaluation_plan.md) has the R lines for the ANCOVA.
+
 ## Project layout
 
 ```
@@ -82,16 +100,17 @@ src/
   sim/          simulator, code generation, Java probes, misconception rules, header checks, session state (unit tested)
   content/      problem bank, feedback messages (full and one line), test forms A and B
   components/   code panel, trace table, answer inputs, feedback, diagrams, top bar
-  screens/      start, pre and post test, warm up, problem, header, checkpoint, rule, summary, problem bank
+  screens/      start, pre and post test, warm up, problem, header, checkpoint, rule, summary, problem bank, evaluation
   lib/          journey state, stages, anonymous log, routing, preferences
+  eval/         participants from the log, the analysis steps, statistics, the simulated study (unit tested)
 scripts/        verify-java.ts (OpenJDK check), export-bank.ts (docs/problem_bank.md), single-file.ts (LoopLens.html)
 apps-script/    optional Google Apps Script endpoint that writes events to a Google Sheet
-docs/           design rationale, A3 test forms, problem bank
+docs/           evaluation plan, design rationale, A3 test forms, problem bank
 ```
 
 ## Anonymous logging
 
-Every test answer, prediction, header attempt, and checkpoint answer is recorded in the learner's browser with the problem, the answer, the misconception label, and the time taken, and listed on the problem bank page (download as CSV or JSON). No names, accounts, or IP addresses. Sending events to a Google Sheet is optional: see `apps-script/README.md`.
+Every test answer, prediction, header attempt, and checkpoint answer is recorded in the learner's browser with the problem, the answer, the misconception label, and the time taken, and listed on the problem bank page (download as CSV or JSON). No names, accounts, or IP addresses. Each browser gets one random participant id, kept until Start over. Sending events to a Google Sheet is optional: see `apps-script/README.md`.
 
 ## Timeline
 
@@ -100,6 +119,6 @@ Every test answer, prediction, header attempt, and checkpoint answer is recorded
 | Oct 19 | Problem bank, feedback messages, draft A3 forms, simulator, OpenJDK check | Done |
 | Oct 26 | Tracing interface and the worked example | Milestone 1: working slice |
 | Nov 2 to 15 | Every stage of the experience, the changes from Milestone 1 feedback, an end to end check of every path | Milestone 2: full experience |
-| Nov 16 | Evaluation file (the plan, both forms, the analysis steps); fixes from Milestone 2 feedback | Evaluation draft |
-| Nov 23 | Freeze; report | Milestone 3: frozen prototype, evaluation plan |
+| Nov 16 | Evaluation file (the plan, both forms, the analysis steps) | Done |
+| Nov 23 to 29 | Freeze version 1.0; the analysis built and dry run on simulated data | Milestone 3: frozen prototype, evaluation plan |
 | Nov 30 | Report, video, instructions | Final submission |

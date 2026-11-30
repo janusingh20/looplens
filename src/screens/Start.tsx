@@ -4,6 +4,7 @@ import { Anatomy } from '../components/Diagrams';
 import { PROBLEMS } from '../content/problems';
 import { remoteLogging } from '../lib/log';
 import { href } from '../lib/route';
+import { VERSION } from '../version';
 
 export function Start({ resume, onStartOver }: { resume: { href: string; label: string } | null; onStartOver: () => void }) {
   const [confirming, setConfirming] = useState(false);
@@ -55,6 +56,12 @@ export function Start({ resume, onStartOver }: { resume: { href: string; label: 
             Problem bank, tests, and Java verification
           </a>
         </p>
+        <p className="start-more">
+          <a className="link-quiet" href={href({ name: 'evaluation' })}>
+            Evaluation plan and analysis
+          </a>
+        </p>
+        <p className="start-version">Version {VERSION}, frozen for evaluation</p>
         <DesignNote cite="Proposal constraints C1, C2, C5">Short sessions that can stop and resume, no install or account, and anonymous answers.</DesignNote>
       </div>
     </main>

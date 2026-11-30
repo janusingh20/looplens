@@ -16,7 +16,7 @@ export interface LogEvent {
 
 const LOG_KEY = 'looplens.log.v1';
 const QUEUE_KEY = 'looplens.queue.v1';
-const SID_KEY = 'looplens.sid.v1';
+const SID_KEY = 'looplens.sid.v2';
 const MAX_EVENTS = 3000;
 const ENDPOINT = (import.meta.env.VITE_LOG_URL as string | undefined) || '';
 
@@ -41,7 +41,6 @@ function write(store: Storage | undefined, key: string, value: unknown) {
 }
 
 const local = () => (typeof localStorage === 'undefined' ? undefined : localStorage);
-const sessionStore = () => (typeof sessionStorage === 'undefined' ? undefined : sessionStorage);
 
 function newId(): string {
   const a = new Uint8Array(6);
@@ -49,12 +48,22 @@ function newId(): string {
   return Array.from(a, (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 10);
 }
 
+// The anonymous participant id stays the same in this browser (across tabs
+// and reloads) until "Start over", so the analysis can group a participant's
+// events. It is random and says nothing about who the learner is.
 let sid = '';
 export function sessionId(): string {
   if (sid) return sid;
-  sid = read<string>(sessionStore(), SID_KEY, '') || newId();
-  write(sessionStore(), SID_KEY, sid);
+  sid = read<string>(local(), SID_KEY, '') || newId();
+  write(local(), SID_KEY, sid);
   return sid;
+}
+
+/** Start a new anonymous participant (after "Start over"). */
+export function newParticipantId() {
+  sid = newId();
+  seq = 0;
+  write(local(), SID_KEY, sid);
 }
 
 export function log(type: string, data: Record<string, unknown> = {}) {

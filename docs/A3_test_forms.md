@@ -221,4 +221,5 @@ Header answers are scored by running the learner's check, so any check that prod
 
 * Built inside LoopLens since Milestone 2: random form order, one item per screen, confidence on every item, no feedback, scored automatically (`src/content/tests.ts`).
 * Every key, every accepted header check, and every listed signature is checked on OpenJDK by `npm run verify:java`.
-* Not yet done: piloting the two forms for equal difficulty, which needs learners (the evaluation stays a plan this term).
+* Milestone 3: the form check (Form A versus Form B on the pre test, item pair by item pair) is built into the Evaluation page and runs on any log; see [`evaluation_plan.md`](evaluation_plan.md).
+* Not yet done: piloting the two forms on real learners, which needs a study (the evaluation stays a plan this term).

@@ -1217,3 +1217,86 @@ details[open] > summary { margin-bottom: var(--sp-2); }
 @media (max-width: 480px) {
   .wordmark-text { display: none; }
 }
+
+/* ------------------------------------------------------------------------- */
+/* Evaluation plan and analysis (Milestone 3)                                */
+
+.start-version { margin: var(--sp-2) 0 0; color: var(--ink-2); font-size: var(--fs-sm); }
+.eval .lede { margin-bottom: var(--sp-4); }
+.eval-version { max-width: 62ch; margin: 0 0 var(--sp-6); padding: var(--sp-3) var(--sp-4); border-left: 4px solid var(--ink); background: var(--surface); border-radius: 0 var(--r-md) var(--r-md) 0; }
+.eval h2 { font-size: var(--fs-xl); margin: 0 0 var(--sp-3); }
+.eval h3 { font-size: var(--fs-lg); margin: 0 0 var(--sp-3); }
+.eval-flow { list-style: none; margin: var(--sp-4) 0 var(--sp-5); padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-3); counter-reset: flow; }
+.eval-flow li { position: relative; display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-3); border: 2px solid var(--ink); border-radius: var(--r-md); background: var(--surface); }
+.eval-flow li:not(:last-child)::after { content: ''; position: absolute; right: calc(-1 * var(--sp-3)); top: 50%; width: var(--sp-3); height: 2px; background: var(--ink); }
+.eval-flow strong { font-size: var(--fs-md); }
+.eval-flow span { font-size: var(--fs-sm); color: var(--ink-2); overflow-wrap: anywhere; }
+.eval-table caption { text-align: left; caption-side: top; padding: 0 0 var(--sp-2); color: var(--ink-2); font-size: var(--fs-sm); max-width: 70ch; }
+.eval-table th[scope='row'] { font-weight: 700; min-width: 11rem; }
+.eval-table .hint { display: block; font-weight: 400; }
+.eval-align code.ic { margin-right: 2px; }
+.eval-source { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0 0 var(--sp-4); padding: 0; border: 0; }
+.eval-source label { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--control-h); padding: 0 var(--sp-4); border: 2px solid var(--border-control); border-radius: var(--r-md); background: var(--surface); cursor: pointer; font-weight: 700; }
+.eval-source label.is-on { border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
+.eval-source input { accent-color: var(--ink); margin: 0; }
+.eval-source label.is-on input { accent-color: var(--on-ink); }
+.eval-source label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.eval-banner { max-width: 70ch; margin: 0 0 var(--sp-5); padding: var(--sp-3) var(--sp-4); border: 2px solid var(--ph-check); border-radius: var(--r-md); background: var(--ph-check-bg); }
+.eval-note { margin: 0 0 var(--sp-4); }
+.eval-files { margin: 0 0 var(--sp-5); }
+.eval-files .hint { margin: var(--sp-2) 0; }
+.eval-files label.btn { cursor: pointer; }
+.eval-files:has(input:focus-visible) label.btn { outline: 3px solid var(--focus); outline-offset: 3px; }
+.eval-stats { display: grid; grid-template-columns: minmax(10rem, max-content) minmax(0, 1fr); gap: var(--sp-2) var(--sp-4); margin: 0 0 var(--sp-4); }
+.eval-stat { display: contents; }
+.eval-stat dt { font-weight: 700; color: var(--ink-2); font-size: var(--fs-sm); padding-top: 2px; }
+.eval-stat dd { margin: 0; }
+.eval-summary { grid-template-columns: repeat(4, max-content); gap: var(--sp-1) var(--sp-6); }
+.eval-summary .eval-stat { display: flex; flex-direction: column-reverse; }
+.eval-summary dd { font-size: var(--fs-xl); font-weight: 700; }
+.eval-card { margin: 0 0 var(--sp-5); padding: var(--sp-5); border: 1px solid var(--border-subtle); border-radius: var(--r-lg); background: var(--surface); }
+.eval-card .table-scroll { margin: 0 0 var(--sp-4); }
+.eval-reading { margin: var(--sp-2) 0 0; padding-top: var(--sp-3); border-top: 1px solid var(--border-faint); color: var(--ink-2); max-width: 75ch; }
+.eval-reading strong { color: var(--ink); }
+.eval-chart { margin: 0 0 var(--sp-4); }
+.eval-chart figcaption { color: var(--ink-2); font-size: var(--fs-sm); max-width: 75ch; margin-top: var(--sp-2); }
+.eval-details { margin-top: var(--sp-3); }
+.eval-details summary { cursor: pointer; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.eval-rules { margin: 0 0 var(--sp-3); padding-left: var(--sp-5); }
+.eval-bars { list-style: none; margin: 0 0 var(--sp-4); padding: 0; display: grid; gap: 6px; }
+.eval-bars li { display: grid; grid-template-columns: 9rem minmax(0, 1fr) 9rem; align-items: center; gap: var(--sp-3); font-size: var(--fs-sm); }
+.eval-bars .bar-track { height: 14px; background: var(--surface-alt); border-radius: var(--r-sm); overflow: hidden; }
+.eval-bars .bar { display: block; height: 100%; background: var(--ink); border-radius: var(--r-sm); }
+.eval-bars .bar-value { font-variant-numeric: tabular-nums; }
+.eval-download { margin-top: var(--sp-2); align-items: center; }
+
+@media (max-width: 960px) {
+  .eval-flow { grid-template-columns: minmax(0, 1fr); }
+  .eval-flow li:not(:last-child)::after { right: auto; left: var(--sp-5); top: auto; bottom: calc(-1 * var(--sp-3)); width: 2px; height: var(--sp-3); }
+}
+@media (max-width: 640px) {
+  .eval-stats { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .eval-stat dd { margin-bottom: var(--sp-2); }
+  .eval-summary { grid-template-columns: repeat(2, max-content); }
+  .eval-card { padding: var(--sp-4); }
+  .eval-bars li { grid-template-columns: 6.5rem minmax(0, 1fr) 6rem; }
+  .eval-table th[scope='row'] { min-width: 8rem; }
+}
+.eval-table tbody th { font-size: var(--fs-md); color: var(--ink); border-bottom: 1px solid var(--border-subtle); }
+@media (max-width: 640px) {
+  .eval-summary { gap: var(--sp-2) var(--sp-5); }
+}
+
+.eval-table { font-variant-numeric: tabular-nums; }
+.eval-table .num { text-align: right; white-space: nowrap; }
+.eval-multiples { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--sp-3); margin: 0 0 var(--sp-3); }
+.eval-panel { min-width: 0; padding: var(--sp-3); border: 1px solid var(--border-subtle); border-radius: var(--r-md); background: var(--surface); }
+.eval-panel h4 { margin: 0 0 var(--sp-1); font-size: var(--fs-md); }
+.eval-panel h4 span { display: block; font-weight: 400; font-size: var(--fs-sm); color: var(--ink-2); }
+.eval-panel svg { width: 100%; height: auto; display: block; font-family: var(--font-ui); }
+.eval-panel .grid line { stroke: var(--border-subtle); stroke-width: 1; }
+.eval-panel .grid text, .eval-panel .axis { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.eval-panel .line { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.eval-panel .dot { fill: var(--ink); }
+.eval-panel-sum { margin: var(--sp-1) 0 0; font-size: var(--fs-sm); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.eval-flag { display: block; margin-top: 2px; color: var(--ink); }

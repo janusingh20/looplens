@@ -71,3 +71,32 @@ No change to the audience, objectives, scope (single, non nested `for` loops), t
 2. **No surveys, consent form, or beta study this term.** The classmate beta becomes this milestone's peer review, plus an end to end check of every path before release. The usability survey is cut with the study.
 3. **Fading inside practice and short repeat feedback** were added (above).
 4. **Unchanged:** the audience, the objectives, single non nested `for` loops, the technology, and the evaluation design, which stays a plan for the final report.
+
+## Milestone 3: the evaluation, built and frozen
+
+| Feature | What it is | Why it is there | Sources |
+| --- | --- | --- | --- |
+| Evaluation page | The design, the research questions, and how each result would be read, inside LoopLens | The plan is written before any data, so a result can't reshape the question | Campbell and Stanley 1963; proposal section 5 |
+| Alignment table | Each objective, where it is practiced, the items that assess it, and the evidence | Objectives, practice, and assessment line up; LO2 to LO5 are at the apply level | Biggs 1996; Anderson and Krathwohl 2001 |
+| RQ1 and RQ2 statistics | Wilcoxon signed rank, rank biserial, normalized gain; Mann Whitney U on gains with a bootstrap interval; CSV for the ANCOVA | Small samples and scores out of 10: tests that don't assume a normal distribution | Hake 1998; proposal Table 3 |
+| Learning curves | Error rate for M1 to M5 at each practice opportunity | Shows which misconception messages work; a flat curve flags one for redesign | Proposal RQ3 |
+| Sure versus unsure errors | Wrong test answers with a signature, by confidence | Separates a stable misconception from a gap | Proposal A3 |
+| Form check | Form A versus Form B on the pre test, pair by pair | Answers a Milestone 2 question; a harder form would bias the gain | Campbell and Stanley 1963 (instrumentation) |
+| Simulated dry run | 24 made up participants through the same events and code | Checks every step end to end before any real data; labeled as not results | |
+| Study link and frozen version 1.0 | `?study` assigns a condition at random; content stays fixed during data collection | Random assignment rules out selection; a fixed treatment rules out instrumentation changes | Campbell and Stanley 1963 |
+| One anonymous id per participant | A random id kept until Start over | Groups a participant's events without knowing who they are | Constraint C5 |
+
+## Changes since Milestone 2
+
+1. **The evaluation is built, not only written.** The analysis steps run on the page, on simulated data, this browser's log, or exported logs.
+2. **Checkpoint feedback stays after all three answers** (a Milestone 2 question). Retrieval first, then every answer explained; RQ3 compares the checkpoint across conditions.
+3. **Short repeat feedback stays.** The learning curves will show whether a misconception keeps showing up after the short version.
+4. **Form difficulty is now checked** by the form check on the pre test, before any pilot.
+5. **Six problems on your own stay** for now. RQ4 measures the time on each screen, and the proposal's cut order (problems after number 6 go first) still stands if the session runs long.
+
+## Changes since the proposal (as of Milestone 3)
+
+1. **No study this term.** The evaluation is the full plan plus a dry run on simulated data, so every analysis step is tested before data exists.
+2. **Random assignment happens in the browser** (`?study`), with no server, so groups can be uneven; the analysis reports both sizes.
+3. **A form check was added** to the analysis.
+4. **Unchanged:** the audience, the objectives, single non nested `for` loops, the Predict versus Watch design, RQ1 to RQ4, and their analyses.

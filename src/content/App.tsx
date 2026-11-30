@@ -5,12 +5,13 @@ import { PROBLEMS, byId, problemNumber } from './content/problems';
 import { TESTS, scoreForm, scoreItem, type TestItem } from './content/tests';
 import { announce, ANNOUNCER_ID } from './lib/announce';
 import { entryComplete, formFor, loadJourney, newJourney, saveJourney, type CheckpointEntry, type HeaderState, type Journey } from './lib/journey';
-import { log } from './lib/log';
+import { log, newParticipantId } from './lib/log';
 import { loadSessions, saveSessions } from './lib/persist';
-import { applyTheme, storedTheme, systemTheme, urlCondition, urlNotes, type Condition, type Theme } from './lib/prefs';
+import { applyTheme, storedTheme, systemTheme, urlCondition, urlNotes, urlStudy, type Condition, type Theme } from './lib/prefs';
 import { go, href, skipToMain, useRoute, type Route } from './lib/route';
 import { STAGES, frontier, stageIndex } from './lib/stages';
 import { Bank } from './screens/Bank';
+import { Evaluation } from './screens/Evaluation';
 import { CHECKPOINT, CheckpointResults, CheckpointScreen, CheckpointTry, CP_QUESTIONS, judgeCheckpoint } from './screens/CheckpointScreen';
 import { Done, type DoneRow } from './screens/Done';
 import { HeaderScreen, verdictFor } from './screens/HeaderScreen';
@@ -52,6 +53,8 @@ function titleFor(route: Route): string {
     }
     case 'bank':
       return 'Problem bank | LoopLens';
+    case 'evaluation':
+      return 'Evaluation plan | LoopLens';
     default: {
       const k = stageIndex(route);
       return k >= 0 ? `${STAGES[k].label} | LoopLens` : 'LoopLens';
@@ -100,7 +103,7 @@ export function App() {
 
   useEffect(() => {
     saveJourney(journeyRef.current); // keeps the random form order for this learner
-    log('session_start', { condition, screen: route.name, order: journeyRef.current.order });
+    log('session_start', { condition, screen: route.name, order: journeyRef.current.order, study: urlStudy() });
   }, []); // once per page load
 
   // Each route gets its own tab title. After a route change, screen reader
@@ -209,6 +212,7 @@ export function App() {
       return { ...bumped, journey: (r.journey ?? 0) + 1 };
     });
     log('restart_all', {});
+    newParticipantId(); // a fresh journey is a new anonymous participant
     go({ name: 'start' });
   };
 
@@ -515,6 +519,9 @@ export function App() {
       }
       case 'bank':
         screen = <Bank />;
+        break;
+      case 'evaluation':
+        screen = <Evaluation />;
         break;
       case 'try': {
         const p = byId(route.id);
