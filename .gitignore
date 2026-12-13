@@ -5,3 +5,15 @@ java-check
 .DS_Store
 .vite
 public/verification.json
+node_modules/
+dist/
+java-check/
+.vite/
+LoopLens.html
+.env
+.env.*
+*.zip
+*.pdf
+*.mp4
+/.*/
+!/.github/

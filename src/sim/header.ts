@@ -24,7 +24,7 @@ export interface HeaderTarget {
   values: number[];
 }
 
-/** Passes after which a learner's loop counts as never stopping. */
+/** Trace display limit. Reaching it does not prove nontermination. */
 export const HEADER_CAP = 40;
 
 const FLIP: Record<CheckOp, CheckOp> = { '<': '>', '<=': '>=', '>': '<', '>=': '<=', '!=': '!=', '==': '==' };
@@ -144,8 +144,8 @@ export function judgeHeader(t: HeaderTarget, c: ParsedCheck): HeaderVerdict {
       correct: false,
       variant: 'header.infinite',
       misconception: null,
-      headline: `\`${c.text}\` never turns false, so this loop would never stop.`,
-      message: `\`${c.text}\` never turns false here: \`${v}\` goes ${list(got.slice(0, 5))}, and so on, and the check stays true. LoopLens stopped it after ${HEADER_CAP} passes. The check has to turn false right after ${last}.`,
+      headline: `\`${c.text}\` is still true after 40 passes.`,
+      message: `\`${c.text}\` allows too many passes. \`${v}\` goes ${list(got.slice(0, 5))}, and continues past the target. LoopLens paused after ${HEADER_CAP} passes. The check has to turn false right after ${last}.`,
     };
   }
   if (got.length === 0) {
