@@ -240,7 +240,12 @@ export function Bank() {
 
       <p className="bank-counts">
         {PROBLEMS.length} problems, all live in the learner's journey: {counts.worked} worked example, {counts.faded} faded examples, {counts.independent} tracing problems on your own, {counts.header} write the header problems, and a {counts.checkpoint} problem checkpoint. Then the{' '}
-        <a href="#tests">pre and post test</a> below.
+        <a href="#tests" onClick={(event) => {
+          // Keep the current page. The app uses the URL hash for screen navigation.
+          event.preventDefault();
+          document.getElementById('tests')?.scrollIntoView({ block: 'start' });
+          document.getElementById('tests-title')?.focus({ preventScroll: true });
+        }}>pre and post test</a> below.
       </p>
 
       <div className="bank-list">
@@ -314,7 +319,7 @@ export function Bank() {
       </div>
 
       <section className="bank-section" aria-labelledby="tests-title" id="tests">
-        <h2 id="tests-title">Pre and post test (A3)</h2>
+        <h2 id="tests-title" tabIndex={-1}>Pre and post test (A3)</h2>
         <p>
           Two parallel forms of ten items. Each learner gets one before practice and the other after, in random order. Items come in pairs that differ in one feature, every answer gets a confidence rating, and no item shows feedback. Every
           answer key was produced by running the code on the JDK, in CI.

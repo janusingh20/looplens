@@ -47,7 +47,7 @@ function TracePanel({ p, v }: { p: Problem; v: HeaderVerdict | null }) {
     return (
       <div className="header-empty">
         <p>
-          This loop never stops: the body runs with <code className="ic">{p.v}</code> = {v.run.values.slice(0, 8).join(', ')}, and so on. LoopLens stopped it after {v.run.values.length} passes.
+          The body starts with <code className="ic">{p.v}</code> = {v.run.values.slice(0, 8).join(', ')}, and so on. LoopLens paused the trace after {v.run.values.length} passes.
         </p>
       </div>
     );

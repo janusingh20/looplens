@@ -152,7 +152,7 @@ function Curves({ curves }: { curves: Record<MisconceptionId, CurvePoint[]> }) {
         ))}
       </div>
       <figcaption>
-        Learning curves: the share of Predict participants who showed each misconception at their 1st, 2nd, 3rd chance, and so on (a chance is a problem written to expose it). Falling means the feedback is working; a flat curve flags that misconception's messages. All five use the same scales.
+        Learning curves: the share of Predict participants who showed each misconception at their 1st, 2nd, 3rd chance, and so on (a chance is a problem written to expose it). A decline can reflect practice or differences in task difficulty. A flat curve suggests reviewing the prompts and feedback. All five use the same scales.
       </figcaption>
       <details className="eval-details">
         <summary>Show the numbers</summary>
@@ -225,7 +225,7 @@ function Results({ r }: { r: Report }) {
             </div>
           </>
         )}
-        <Reading>a gain shows short term learning, but not yet its cause. That is RQ2.</Reading>
+        <Reading>a gain describes a change in scores. Familiarity with the test may also contribute.</Reading>
       </article>
 
       <article className="eval-card" aria-labelledby="rq2">
@@ -240,7 +240,7 @@ function Results({ r }: { r: Report }) {
             <Stat label="ANCOVA" value={<>Post test with pre test as covariate, in R from the CSV below: <code className="ic">lm(post ~ pre + condition)</code></>} />
           </dl>
         )}
-        <Reading>Predict ahead of Watch points to prediction and feedback. With about 15 per group only large effects (d near 1.0) are detectable, so a null result is inconclusive.</Reading>
+        <Reading>an adjusted advantage would support the combined Predict activities. The small sample could miss a real effect.</Reading>
       </article>
 
       <article className="eval-card" aria-labelledby="rq3">
@@ -376,7 +376,7 @@ export function Evaluation() {
   return (
     <main className="page eval" id="main">
       <h1>Evaluation plan</h1>
-      <p className="lede">How LoopLens would be evaluated, and the analysis that runs on its logs. No study runs this term: this is the plan for the final report, and every step of it is built, from the study link to the statistics at the bottom of this page.</p>
+      <p className="lede">This page demonstrates the study plan with simulated data. For a real study, I would export the participant CSV, fit the adjusted model in R and score the written rules by hand.</p>
       <p className="eval-version">
         <strong>Version {VERSION}, frozen for evaluation</strong> on {FROZEN_ON}. The problems, feedback messages, and test items stay exactly as they are while data is collected, so every participant gets the same LoopLens.
       </p>
@@ -385,7 +385,7 @@ export function Evaluation() {
       <section className="bank-section" aria-labelledby="design">
         <h2 id="design">The design</h2>
         <p>
-          A randomized comparison of two versions, each with a pre test and a post test. <strong>Predict</strong> is LoopLens as built. <strong>Watch</strong> shows the same problems and the same trace table, one click at a time, with no predictions and no feedback. Only the engagement differs, so a difference in learning points to prediction and feedback.
+          A randomized comparison of two versions, each with a pre test and a post test. <strong>Predict</strong> is LoopLens as built. <strong>Watch</strong> shows the same practice loops one step at a time with the conditions supplied. Predict combines predictions, condition writing and feedback. Both groups get checkpoint feedback.
         </p>
         <ol className="eval-flow">
           <li>
@@ -413,10 +413,10 @@ export function Evaluation() {
         </ol>
         <ul className="facts">
           <li>Participants: 20 to 40 novice adults, through CS1 instructors, online Java learner communities, and personal contacts. Anyone at 90% or more on the pre test is analyzed separately (a ceiling score).</li>
-          <li>Everything is logged automatically and without names, so nobody fills in a separate survey. Watch participants get the full version afterwards.</li>
+          <li>The log uses a random ID. Learners should leave names out of written answers. Watch participants get the full version afterwards.</li>
           <li>An IRB protocol comes before any data from outside the class.</li>
         </ul>
-        <DesignNote cite="Naps 2002; Chi and Wylie 2014">Predict and Watch differ only in engagement: the step from watching (passive) to predicting with feedback (active and constructive).</DesignNote>
+        <DesignNote cite="Naps 2002; Chi and Wylie 2014">In Predict, learners generate missing values and conditions. The comparison tests these activities together with feedback.</DesignNote>
       </section>
 
       <section className="bank-section" aria-labelledby="questions">
@@ -499,7 +499,7 @@ export function Evaluation() {
 
       <section className="bank-section" aria-labelledby="analysis">
         <h2 id="analysis">The analysis</h2>
-        <p>The same code reads any LoopLens log and runs every step of the plan. Pick the data:</p>
+        <p>Choose data to preview the analysis and export participant scores.</p>
         <fieldset className="eval-source">
           <legend className="sr-only">Data for the analysis</legend>
           {(
@@ -518,7 +518,7 @@ export function Evaluation() {
 
         {source === 'sim' && (
           <div className="eval-banner" role="note">
-            <strong>Simulated data, not results.</strong> These participants are made up by <code className="ic">src/eval/simulate.ts</code> to check that every step runs end to end. The simulation assumes feedback repairs a misconception more often than watching does, so any Predict advantage below comes from that assumption, not from LoopLens.
+            <strong>Simulated data, not results.</strong> These participants are made up by <code className="ic">src/eval/simulate.ts</code> to check the calculations on this page. The simulation assumes feedback repairs a misconception more often than watching does, so any Predict advantage below comes from that assumption, not from LoopLens.
           </div>
         )}
         {source === 'local' && (
@@ -573,9 +573,9 @@ export function Evaluation() {
         <ul className="facts">
           <li>Retention: the post test comes right after practice.</li>
           <li>Behavior: whether learners use it in their own code (Kirkpatrick level 3). This study measures learning, level 2.</li>
-          <li>Small and moderate effects: with 20 to 40 people, only large ones show.</li>
+          <li>Precision is limited with 20 to 40 people. A small effect could go undetected.</li>
           <li>Typical students: volunteers may be more engaged than most, partly from novelty (Clark 1983).</li>
-          <li>How it felt: there is no survey (reaction, level 1). Sessions are unproctored, though times help flag anyone who ran the code.</li>
+          <li>How it felt: there is no survey (reaction, level 1). Timing alone cannot tell us whether someone ran the code elsewhere.</li>
         </ul>
       </section>
     </main>
